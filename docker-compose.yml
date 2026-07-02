@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:14
+    container_name: nsi_bd
+    environment:
+      POSTGRES_DB: nsi
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: 1234
+    ports:
+      - "5432:5432"
+    volumes:
+      - sql_data:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/01_init.sql
+      - ./sql/ddl.sql:/docker-entrypoint-initdb.d/02_ddl.sql
+
+volumes:
+  sql_data:
