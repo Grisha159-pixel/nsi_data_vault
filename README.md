@@ -43,11 +43,6 @@ nsi_data_vault/
 ├── requirements.txt
 └── README.md
 
-## Перед запуском нужно указать API-ключ НСИ:
-
-```powershell
-$env:NSI_USER_KEY="ваш_ключ"
-```
 
 ## Запуск PostgreSQL
 
@@ -66,6 +61,11 @@ docker compose up -d
 
 ```pip install -r requirements.txt```
 
+## Перед запуском нужно указать API-ключ НСИ:
+
+```powershell
+$env:NSI_USER_KEY="ваш_ключ"
+```
 
 ## Запуск загрузки
 

@@ -11,10 +11,6 @@ api_url = "https://nsi.rosminzdrav.ru:443/port/rest/data"
 dictionary_id = "1.2.643.5.1.13.13.11.1461"
 
 
-user_key = os.getenv("NSI_USER_KEY")
-
-if not user_key:
-    raise RuntimeError("Не задана переменная окружения NSI_USER_KEY")
 
 #Преобразует одну строку из ответа API НСИ в обычный словарь
 def unpack_row(row):
@@ -29,9 +25,18 @@ def unpack_row(row):
 
     return result
 
+def get_user_key() -> str:
+    user_key = os.getenv("NSI_USER_KEY")
+
+    if not user_key:
+        raise RuntimeError("Не задана переменная окружения NSI_USER_KEY")
+
+    return user_key
+
 #Загружает справочник медицинских организаций из API НСИ
 def fetch_nsi_dataframe():
     page = 1
+    user_key = get_user_key()
     page_size = 20000
     max_retries = 5
     records = []
